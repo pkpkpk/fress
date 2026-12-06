@@ -92,3 +92,14 @@
             cached-val (fress/read-batch cached-rdr)]
         (is (= no-cache-val cached-val))
         (is (every? #(instance? SomeRec %) (concat cached-val no-cache-val)))))))
+
+(deftest read-set-test
+  (let [s (fress/read (fress/write #{:a}))]
+    (is (set? s))
+    (is (ifn? s))
+    (is (= #{:a} s))
+    (is (= '(:a :a :a) (filter s [:a :b :a :c :a]))))
+  (is (= #{} (fress/read (fress/write #{}))))
+  (is (set? (fress/read (fress/write #{}))))
+  (is (= #{#{:a} #{:b :c}}
+         (fress/read (fress/write #{#{:a} #{:b :c}})))))

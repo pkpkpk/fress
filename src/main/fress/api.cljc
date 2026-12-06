@@ -85,6 +85,14 @@
        (String. bytes "UTF-8"))))
 
 #?(:clj
+   (defn set-reader
+     "Override org.fressian's java.util.HashSet default so sets read as
+      Clojure PersistentHashSet (implementing IFn).
+      See https://clojure.atlassian.net/browse/DFRS-5"
+     [^Reader rdr _ _]
+     (set (.readObject rdr))))
+
+#?(:clj
    (defn read-handlers
      "merge in user handlers with default-handlers, wrap for fressian lookup"
      ([] (read-handlers nil))
@@ -94,7 +102,9 @@
          (and (map? user-handlers)
               (every? string? (keys user-handlers))
               (every? fn? (vals user-handlers)))))
-      (let [user-handlers (merge {"utf8" utf8-reader} user-handlers)
+      (let [user-handlers (merge {"utf8" utf8-reader
+                                  "set" set-reader}
+                                 user-handlers)
             handlers (into fressian/clojure-read-handlers
                            (map
                             (fn [[tag f]]

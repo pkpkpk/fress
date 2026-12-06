@@ -7,28 +7,7 @@ com.github.pkpkpk/fress {:mvn/version "0.4.317"}
 
 [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/fress.svg)](https://clojars.org/com.github.pkpkpk/fress)
 
-## wasm⥪fressian⥭cljs
-
-Read the introductory [blog post](https://pkpkpk.github.io/wasm%E2%A5%AAfressian%E2%A5%ADcljs.html)
-
-Try the [quick-start](https://github.com/pkpkpk/fressian-wasm-quick-start)
-
-When used in concert with [__serde-fressian__][serde-fressian], __fress__ can be used to convey rich values to and from WebAssembly modules. Serde-fressian is an implementation of fressian for [the Rust programming language][rustlang]. When compiled for WebAssembly, the [__`serde_fressian::wasm`__][sfwasm] module is designed to interface with the [__`fress.wasm`__][fress.wasm] namespace. Together they deliver a seamless transition from webassembly functions and their cljs consumers with minimal overhead. ***Fressian-wasm*** makes wasm functions feel like supercharged clojurescript functions.
-
-There is a second companion library: [cargo-cljs](https://github.com/pkpkpk/cargo-cljs), a clojurescript library for scripting the rust build tool [cargo](https://doc.rust-lang.org/cargo/index.html) via nodejs.
-
-Please refer to the [doc](doc) folder for wasm specific documentation.
-
-The remainder of this readme below pertains to fressian for binary data unrelated to wasm usage. There are relevant details about the fressian encoding itself, but the api for reading and writing to wasm modules is completely different.
-
-
-[serde-fressian]: https://github.com/pkpkpk/serde-fressian
-[rustlang]: https://github.com/rust-lang/rust/
-[fress.wasm]: https://github.com/pkpkpk/fress/blob/master/src/main/cljs/fress/wasm.cljs
-[sfwasm]: https://github.com/pkpkpk/serde-fressian/blob/master/src/wasm/mod.rs
-
-<hr>
-(everything below this line is for binary serialization usage only)
+Fressian binary serialization for Clojure and ClojureScript.
 
 ## Quick Start
 
@@ -329,6 +308,25 @@ bigdec        | :x:  |  :x: | TODO
 + https://github.com/clojure/data.fressian/wiki
 + https://github.com/Datomic/fressian/wiki
 + https://youtu.be/JArZqMqsaB0
+
+<hr>
+
+## Deprecated
+
+### wasm⥪fressian⥭cljs
+
+Read the introductory [blog post](https://pkpkpk.github.io/wasm%E2%A5%AAfressian%E2%A5%ADcljs.html)
+
+Try the [quick-start](https://github.com/pkpkpk/fressian-wasm-quick-start)
+
+When used in concert with [__serde-fressian__][serde-fressian], __fress__ can be used to convey rich values to and from WebAssembly modules. Serde-fressian is an implementation of fressian for [the Rust programming language][rustlang]. When compiled for WebAssembly, the [__`serde_fressian::wasm`__][sfwasm] module is designed to interface with the [__`fress.wasm`__][fress.wasm] namespace. Together they deliver a seamless transition from webassembly functions and their cljs consumers with minimal overhead. ***Fressian-wasm*** makes wasm functions feel like supercharged clojurescript functions.
+
+There is a second companion library: [cargo-cljs](https://github.com/pkpkpk/cargo-cljs), a clojurescript library for scripting the rust build tool [cargo](https://doc.rust-lang.org/cargo/index.html) via nodejs.
+
+[serde-fressian]: https://github.com/pkpkpk/serde-fressian
+[rustlang]: https://github.com/rust-lang/rust/
+[fress.wasm]: https://github.com/pkpkpk/fress/blob/master/src/main/cljs/fress/wasm.cljs
+[sfwasm]: https://github.com/pkpkpk/serde-fressian/blob/master/src/wasm/mod.rs
 
 
 

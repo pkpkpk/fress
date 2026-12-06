@@ -18,13 +18,13 @@
                                         "-t" "node"
                                         "-c" "fress.runner"]}
 
-           :browser-test {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
-                          :main-opts ["-m" "cljs.main"
-                                      "-co" "{:language-in :ecmascript-next}"
-                                      "-o" "resources/public/js/fress.js"
-                                      "-O" "advanced"
-                                      "-t" "node"
-                                      "-c" "fress.browser-runner"]}
+;           :browser-test {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
+;                          :main-opts ["-m" "cljs.main"
+;                                      "-co" "{:language-in :ecmascript-next}"
+;                                      "-o" "resources/public/js/fress.js"
+;                                      "-O" "advanced"
+;                                      "-t" "node"
+;                                      "-c" "fress.browser-runner"]}
 
            :bench {:extra-paths ["src/bench" "src/bench"]
                    :extra-deps {com.cognitect/transit-cljs {:mvn/version "0.8.280"}}
@@ -49,7 +49,3 @@
                                  org.clojure/tools.namespace {:mvn/version "1.5.1"}
                                  io.github.clojure/tools.build {:mvn/version "0.10.13"}
                                  slipset/deps-deploy {:mvn/version "0.2.2"}}}}}
-
-; :wasm-test {:extra-paths ["src/wasm_test"]
-;             :extra-deps {org.clojure/core.async {:mvn/version "1.5.648"}
-;                          cargo-cljs/cargo-cljs {:mvn/version "0.1.0"}}}

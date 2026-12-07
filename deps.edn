@@ -1,8 +1,8 @@
 {:paths   ["src/main"]
- :deps    {org.clojure/clojure       {:mvn/version "1.13.0-alpha9"}
-           org.clojure/clojurescript {:mvn/version "1.12.145"}
-           org.clojure/data.fressian {:mvn/version "1.1.1"}}
+ :deps    {org.clojure/data.fressian {:mvn/version "1.1.1"}}
  :aliases {:node-test-advanced {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
+                                :extra-deps  {org.clojure/clojure       {:mvn/version "1.13.0-alpha9"}
+                                              org.clojure/clojurescript {:mvn/version "1.12.145"}}
                                 :main-opts   ["-m" "cljs.main"
                                               "-co" "{:language-in :ecmascript-next}"
                                               "-o" "target/node-runner.min.js"
@@ -11,12 +11,21 @@
                                               "-c" "fress.runner"]}
 
            :node-test-none     {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
+                                :extra-deps  {org.clojure/clojure       {:mvn/version "1.13.0-alpha9"}
+                                              org.clojure/clojurescript {:mvn/version "1.12.145"}}
                                 :main-opts   ["-m" "cljs.main"
                                               "-co" "{:language-in :ecmascript-next}"
                                               "-o" "target/node-runner.js"
                                               "-O" "none"
                                               "-t" "node"
                                               "-c" "fress.runner"]}
+
+           :clojurific         {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
+                                :extra-deps  {org.clojure/clojure      {:mvn/version "1.13.0-alpha9"}
+                                              com.whimsical/clojurific {:mvn/version "0.12.16"}}
+                                :main-opts   ["-m" "cljf.esm" "build"
+                                              "{:main fress.clojurific-runner :output-dir \"target/clojurific\"}"]
+                                :jvm-opts    ["-Xss32m"]}
 
            ;           :browser-test {:extra-paths ["test-resources" "src/test" "src/test_common" "target/classes"]
            ;                          :main-opts ["-m" "cljs.main"
@@ -27,7 +36,9 @@
            ;                                      "-c" "fress.browser-runner"]}
 
            :bench              {:extra-paths ["src/bench" "src/bench"]
-                                :extra-deps  {com.cognitect/transit-cljs {:mvn/version "0.8.280"}}
+                                :extra-deps  {org.clojure/clojure       {:mvn/version "1.13.0-alpha9"}
+                                              org.clojure/clojurescript {:mvn/version "1.12.145"}
+                                              com.cognitect/transit-cljs {:mvn/version "0.8.280"}}
                                 :main-opts   ["-m" "cljs.main"
                                               "-co" "{:language-in :ecmascript-next}"
                                               "-o" "target/bench.min.js"
@@ -35,7 +46,8 @@
                                               "-t" "node"
                                               "-c" "fress.bench"]}
 
-           :jvm-test           {:extra-deps {io.github.cognitect-labs/test-runner
+           :jvm-test           {:extra-deps {org.clojure/clojure {:mvn/version "1.13.0-alpha9"}
+                                             io.github.cognitect-labs/test-runner
                                              {:git/sha "cc75980b43011773162b485f46f939dc5fba91e4"}}
                                 :main-opts  ["-m" "cognitect.test-runner"]
                                 :exec-args  {:nses [fress.jvm-tests]
@@ -44,8 +56,9 @@
 
            :build              {:extra-paths ["src/dev"]
                                 :ns-default  fress.build
-                                :extra-deps  {org.clojure/tools.deps        {:mvn/version "0.31.1646"}
-                                              org.clojure/tools.gitlibs     {:mvn/version "2.6.217"}
-                                              org.clojure/tools.namespace   {:mvn/version "1.5.1"}
-                                              io.github.clojure/tools.build {:mvn/version "0.10.14"}
-                                              slipset/deps-deploy           {:mvn/version "0.2.5"}}}}}
+                                :extra-deps  {org.clojure/clojure            {:mvn/version "1.13.0-alpha9"}
+                                              org.clojure/tools.deps         {:mvn/version "0.31.1646"}
+                                              org.clojure/tools.gitlibs      {:mvn/version "2.6.217"}
+                                              org.clojure/tools.namespace    {:mvn/version "1.5.1"}
+                                              io.github.clojure/tools.build  {:mvn/version "0.10.14"}
+                                              slipset/deps-deploy            {:mvn/version "0.2.5"}}}}}
